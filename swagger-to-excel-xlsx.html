@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Swagger 2.0 / OpenAPI to Multi-Sheet Excel (.xlsx) Matrix | SpecSnap</title>
+  <meta name="description" content="Export Swagger 2.0 and OpenAPI 3.x endpoints into a 4-sheet Excel (.xlsx) QA matrix (Endpoints, Parameters, Responses, Schemas) with frozen headers locally." />
+  <link rel="canonical" href="https://lang-d.github.io/specsnap/swagger-to-excel-xlsx.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lang-d.github.io/specsnap/swagger-to-excel-xlsx.html" />
+  <meta property="og:title" content="Free Swagger 2.0 / OpenAPI to Multi-Sheet Excel (.xlsx) Matrix | SpecSnap" />
+  <meta property="og:description" content="Export Swagger 2.0 and OpenAPI 3.x endpoints into a 4-sheet Excel (.xlsx) QA matrix (Endpoints, Parameters, Responses, Schemas) with frozen headers locally." />
+  <meta property="og:image" content="https://lang-d.github.io/specsnap/assets/screenshot_01_hero_1280x800.png" />
+  <link rel="icon" type="image/png" href="assets/icon128.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SpecSnap",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux, VS Code",
+    "url": "https://lang-d.github.io/specsnap/",
+    "description": "Convert OpenAPI 3.x (JSON/YAML), Swagger 2.0 & Postman v2.1 into editable Word (.docx) API specs and 4-sheet Excel (.xlsx) matrices locally.",
+    "offers": { "@type": "Offer", "price": "24.90", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#1e1b4b; --accent:#4338ca; --emerald:#059669; --amber:#f59e0b; --ink:#0f172a; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:#f8fafc; color:var(--ink); line-height:1.5; }
+    header { background:linear-gradient(135deg,#1e1b4b,#4338ca); color:#fff; padding:26px 20px 36px; }
+    .wrap { max-width:1120px; margin:0 auto; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+    .brand { display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; font-weight:800; font-size:20px; }
+    .brand img { width:38px; height:38px; border-radius:9px; }
+    nav a { color:#c7d2fe; text-decoration:none; font-weight:600; font-size:13px; margin-left:14px; }
+    h1 { font-size:clamp(25px,4vw,38px); margin:0 0 10px; line-height:1.15; }
+    .lead { color:#e0e7ff; max-width:780px; margin:0 0 16px; font-size:15.5px; }
+    .playground { background:#fff; color:#0f172a; border-radius:18px; padding:20px; box-shadow:0 24px 60px rgba(0,0,0,0.32); }
+    .pg-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+    .quota-pill { background:#eef2ff; color:#312e81; border:1px solid #c7d2fe; padding:4px 10px; border-radius:99px; font-size:12px; font-weight:700; }
+    .quota-pill.pro { background:#fef3c7; color:#92400e; border-color:#fcd34d; }
+    .pg-grid { display:grid; grid-template-columns:1.15fr 0.85fr; gap:16px; }
+    @media (max-width:860px) { .pg-grid { grid-template-columns:1fr; } }
+    .toolbar { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; align-items:center; }
+    .tab-btn { background:#f1f5f9; border:1px solid #cbd5e1; color:#0f172a; border-radius:7px; padding:5px 10px; font-size:12px; font-weight:700; cursor:pointer; }
+    .tab-btn.active { background:#4338ca; color:#fff; border-color:#4338ca; }
+    textarea { width:100%; height:290px; border:1px solid #cbd5e1; border-radius:10px; padding:11px; font-family:"Cascadia Code",Consolas,monospace; font-size:12px; resize:vertical; background:#f8fafc; }
+    .ep-box { border:1px solid #cbd5e1; border-radius:10px; padding:10px; background:#f8fafc; max-height:290px; overflow-y:auto; display:flex; flex-direction:column; gap:7px; }
+    .ep-row { display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:7px 9px; font-size:12.5px; }
+    .m-badge { font-size:10px; font-weight:800; padding:2px 6px; border-radius:4px; color:#fff; background:#475569; min-width:46px; text-align:center; }
+    .m-get { background:#1d4ed8; } .m-post { background:#059669; } .m-put,.m-patch { background:#d97706; } .m-delete { background:#dc2626; }
+    .ep-row code { font-weight:700; color:#0f172a; }
+    .ep-sum { color:#64748b; margin-left:auto; font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; }
+    .btn { display:inline-block; padding:11px 18px; border-radius:10px; font-weight:700; font-size:14px; text-decoration:none; border:none; cursor:pointer; }
+    .btn-p { background:#4338ca; color:#fff; } .btn-s { background:#059669; color:#fff; } .btn-a { background:#f59e0b; color:#0f172a; } .btn-o { background:#fff; color:#0f172a; border:1.5px solid #cbd5e1; }
+    details.unlock { margin-top:12px; border-top:1px dashed #cbd5e1; padding-top:10px; font-size:13px; }
+    details.unlock summary { cursor:pointer; font-weight:700; color:#3730a3; }
+    .u-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; align-items:center; }
+    .u-row input { flex:1; min-width:220px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; }
+    .toast { position:fixed; bottom:20px; right:20px; background:#1e1b4b; color:#fff; padding:12px 16px; border-radius:10px; font-size:13px; font-weight:600; z-index:99; }
+    .toast.err { background:#991b1b; }
+    section { padding:44px 20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+    .card { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:20px; }
+    footer { background:#1e1b4b; color:#c7d2fe; padding:28px 20px; font-size:13px; }
+    footer a { color:#fff; margin-right:16px; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What sheets are created inside the .xlsx workbook?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Four structured tabs: Endpoints, Parameters, Responses, and Schemas — all with frozen styled header rows and text-safe ID formatting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export Postman Collections too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Switch to Postman v2.1 mode to export folders, headers, queries, and raw JSON bodies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many endpoints are free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Free tier exports up to 8 endpoints per .xlsx/.docx (2/day) plus unlimited Markdown specs."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="./"><img src="assets/icon128.png" alt="SpecSnap icon" />SpecSnap</a>
+        <nav>
+          <a href="https://slidesnap.doushahelp.win/">SlideSnap (.pptx)</a>
+          <a href="https://tablesnap.doushahelp.win/">TableSnap (.xlsx)</a>
+          <a href="https://chat2office.doushahelp.win/">Chat2Office (.docx)</a>
+        </nav>
+      </div>
+      <h1>Swagger & OpenAPI to 4-Sheet Excel (.xlsx) Matrix</h1>
+      <p class="lead">Generate QA test matrices, integration checklists, and API inventories automatically from Swagger 2.0 or OpenAPI 3.x JSON/YAML — ready for Excel, WPS & Google Sheets.</p>
+
+      <div class="playground">
+        <div class="pg-head">
+          <strong>Instant Local API Spec Converter <span style="color:#64748b;font-size:12px;font-weight:600;">· 100% Client-Side</span></strong>
+          <span id="quotaBadge" class="quota-pill">Free today: 2/2 exports</span>
+        </div>
+        <div class="pg-grid">
+          <div>
+            <div class="toolbar">
+              <button type="button" class="tab-btn active" data-sample="openapi">OpenAPI 3.0 JSON</button>
+              <button type="button" class="tab-btn" data-sample="yaml">OpenAPI YAML</button>
+              <button type="button" class="tab-btn" data-sample="postman">Postman v2.1</button>
+              <label class="tab-btn" style="margin-left:auto;">Open File <input type="file" id="fileInput" accept=".json,.yaml,.yml,.txt" hidden /></label>
+            </div>
+            <textarea id="specInput" spellcheck="false" aria-label="API Specification input"></textarea>
+          </div>
+          <div>
+            <div class="toolbar" style="justify-content:space-between;">
+              <span id="specMeta" style="font-size:12px;font-weight:700;color:#312e81;"></span>
+              <select id="tplSelect" style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1;font-size:12px;">
+                <option value="academic">Word: Academic (Free)</option>
+                <option value="executive">Word: Executive (Pro)</option>
+                <option value="compact">Word: Compact (Pro)</option>
+              </select>
+            </div>
+            <div id="endpointList" class="ep-box"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" id="btnDocx" class="btn btn-p">Download Word API Spec (.docx)</button>
+          <button type="button" id="btnXlsx" class="btn btn-s">Download 4-Sheet Excel (.xlsx)</button>
+          <button type="button" id="btnMd" class="btn btn-o">Markdown (.md)</button>
+          <a id="buyBtn" class="btn btn-a" href="https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk" target="_blank" rel="noopener">Unlock All 4 Pro Tools — $24.90</a>
+        </div>
+        <details id="unlockDetails" class="unlock">
+          <summary>Already have an AgentPulse All-Access Pro Key? Activate here</summary>
+          <div class="u-row">
+            <input id="licenseInput" type="text" placeholder="Paste your Creem.io license key…" autocomplete="off" />
+            <button type="button" id="activateBtn" class="tab-btn" style="background:#1e1b4b;color:#fff;padding:8px 14px;">Activate</button>
+            <span id="licenseStatus" style="font-size:12px;color:#475569;"></span>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>Built for Backend Teams, Agencies &amp; QA Engineers</h2>
+      <div class="grid">
+        <div class="card"><h3>Word Interface Specs (.docx)</h3><p>Auth tables, endpoint summaries, parameter specs, JSON request examples &amp; status codes ready for client sign-off.</p></div>
+        <div class="card"><h3>4-Sheet Excel Matrices (.xlsx)</h3><p>Generates <code>Endpoints</code>, <code>Parameters</code>, <code>Responses</code>, and <code>Schemas</code> tabs with frozen headers &amp; safe ID text formatting.</p></div>
+        <div class="card"><h3>One Key Unlocks 4 Tools</h3><p>Grab the <strong>$24.90 All-Access Pro Suite</strong> to unlock SpecSnap, SlideSnap (.pptx), TableSnap (.xlsx) &amp; Chat2Office (.docx) forever.</p></div>
+        <div class="card"><h3>100% Private Local Processing</h3><p>Internal API specs, tokens &amp; schemas never leave your machine — zero backend servers, zero telemetry.</p></div>
+      </div>
+    </div>
+  </section>
+
+<section style="padding:32px 20px;"><div class="wrap"><h2 style="font-size:20px;margin:0 0 14px;">FAQ</h2><div class="grid"><div class="card"><h3 style="margin:0 0 6px;font-size:15px;">What sheets are created inside the .xlsx workbook?</h3><p style="margin:0;font-size:13.5px;color:#475569;">Four structured tabs: Endpoints, Parameters, Responses, and Schemas — all with frozen styled header rows and text-safe ID formatting.</p></div><div class="card"><h3 style="margin:0 0 6px;font-size:15px;">Can I export Postman Collections too?</h3><p style="margin:0;font-size:13.5px;color:#475569;">Yes. Switch to Postman v2.1 mode to export folders, headers, queries, and raw JSON bodies.</p></div><div class="card"><h3 style="margin:0 0 6px;font-size:15px;">How many endpoints are free?</h3><p style="margin:0;font-size:13.5px;color:#475569;">Free tier exports up to 8 endpoints per .xlsx/.docx (2/day) plus unlimited Markdown specs.</p></div></div></div></section>
+<section style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:34px 20px;"><div class="wrap"><h2 style="font-size:19px;margin:0 0 12px;">Related API Doc Converters</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 18px;list-style:none;padding:0;margin:0;font-size:13.5px;"><li><a href="./" style="color:#4338ca;font-weight:700;text-decoration:none;">SpecSnap Home</a></li><li><a href="openapi-to-word-docx.html" style="color:#4338ca;font-weight:600;text-decoration:none;">OpenAPI 3.x to Editable Word (.docx) Converter</a></li><li><a href="swagger-to-excel-xlsx.html" style="color:#4338ca;font-weight:600;text-decoration:none;">Swagger & OpenAPI to 4-Sheet Excel (.xlsx) Matrix</a></li><li><a href="postman-to-word-doc.html" style="color:#4338ca;font-weight:600;text-decoration:none;">Postman Collection v2.1 to Word (.docx) & Excel (.xlsx)</a></li><li><a href="swagger-to-word-zh.html" style="color:#4338ca;font-weight:600;text-decoration:none;">Swagger / OpenAPI 在线导出可编辑 Word 接口文档 (.docx)</a></li><li><a href="openapi-to-excel-zh.html" style="color:#4338ca;font-weight:600;text-decoration:none;">OpenAPI / Swagger 一键导出 Excel 接口测试矩阵 (.xlsx)</a></li></ul></div></section>
+  <footer>
+    <div class="wrap">
+      <p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refund Policy</a><a href="https://github.com/lang-d/specsnap/issues" target="_blank" rel="noopener">Issues / Support</a></p>
+      <p>&copy; 2026 SpecSnap · AgentPulse Studio · Local-first developer tools.</p>
+    </div>
+  </footer>
+  <div id="appToast" class="toast" hidden></div>
+  <script type="module" src="app/web_app.js"></script>
+</body>
+</html>

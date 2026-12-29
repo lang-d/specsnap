@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lang-d.github.io/specsnap/</loc><lastmod>2026-12-30</lastmod><priority>1.0</priority></url>
-  <url><loc>https://lang-d.github.io/specsnap/privacy.html</loc><priority>0.3</priority></url>
-  <url><loc>https://lang-d.github.io/specsnap/terms.html</loc><priority>0.3</priority></url>
-  <url><loc>https://lang-d.github.io/specsnap/refund.html</loc><priority>0.3</priority></url>
+  <url><loc>https://lang-d.github.io/specsnap/openapi-to-excel-zh.html</loc><lastmod>2026-12-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://lang-d.github.io/specsnap/swagger-to-word-zh.html</loc><lastmod>2026-12-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://lang-d.github.io/specsnap/postman-to-word-doc.html</loc><lastmod>2026-12-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://lang-d.github.io/specsnap/swagger-to-excel-xlsx.html</loc><lastmod>2026-12-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://lang-d.github.io/specsnap/openapi-to-word-docx.html</loc><lastmod>2026-12-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://lang-d.github.io/specsnap/privacy.html</loc><lastmod>2026-12-30</lastmod><priority>0.3</priority></url>
+  <url><loc>https://lang-d.github.io/specsnap/terms.html</loc><lastmod>2026-12-30</lastmod><priority>0.3</priority></url>
+  <url><loc>https://lang-d.github.io/specsnap/refund.html</loc><lastmod>2026-12-30</lastmod><priority>0.3</priority></url>
 </urlset>
