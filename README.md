@@ -15,7 +15,8 @@ Convert **OpenAPI 3.x (JSON/YAML), Swagger 2.0, and Postman Collection v2.1** sp
 ## Install & AgentPulse Ecosystem
 
 - **Live Web App (Free Daily Tier)**: https://lang-d.github.io/specsnap/
-- **Latest .vsix Release**: https://github.com/lang-d/specsnap/releases/tag/v1.0.0
+- **VS Code Marketplace (Live)**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.specsnap-api
+- **Latest `.vsix` Release**: https://github.com/lang-d/specsnap/releases/tag/v1.0.0
 - **4-in-1 Offline Portable HTML Suite + CLI**: https://lang-d.github.io/agentpulse-suite/
 - **Zero-Dependency MCP Server (`io.github.lang-d/agentpulse-office-mcp`)**: https://github.com/lang-d/agentpulse-office-mcp
 - **Edge & Firefox Extensions**: submitted and awaiting store review
