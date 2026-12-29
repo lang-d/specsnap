@@ -208,3 +208,17 @@ function init() {
 }
 
 init();
+
+if (document.documentElement.lang === "zh-CN") {
+  const m = {
+    btnDocx: "下载 Word 接口文档 (.docx)",
+    btnXlsx: "下载 4 表 Excel 矩阵 (.xlsx)",
+    btnMd: "Markdown (.md)",
+    buyBtn: "解锁四件套 Pro — $24.90",
+    activateBtn: "激活密钥",
+  };
+  for (const [id, txt] of Object.entries(m)) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+  const li = document.getElementById("licenseInput"); if (li) li.placeholder = "粘贴 Creem.io 全家桶激活码…";
+  const sm = document.querySelector("#unlockDetails summary"); if (sm) sm.textContent = "已有 AgentPulse 全家桶激活码？点击此处直接激活";
+  const qb = document.getElementById("quotaBadge"); if (qb && !qb.classList.contains("pro")) qb.textContent = qb.textContent.replace("Free today:", "今日免费额度:").replace("exports (max", "次 Office 导出（≤").replace("endpoints) · Unlimited .md", "个接口）· Markdown 无限");
+}
