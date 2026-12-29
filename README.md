@@ -11,11 +11,12 @@ Convert **OpenAPI 3.x (JSON/YAML), Swagger 2.0, and Postman Collection v2.1** sp
 - **All-Access Pro Suite (\$24.90 one-time)**: Unlocks unlimited endpoints across **SpecSnap**, [SlideSnap](https://slidesnap.doushahelp.win/), [TableSnap](https://tablesnap.doushahelp.win/), and [Chat2Office](https://chat2office.doushahelp.win/)!
 
 [Unlock All 4 Pro Tools — \$24.90 &rarr;](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)
+
 ## Install & AgentPulse Ecosystem
 
 - **Live Web App (Free Daily Tier)**: https://lang-d.github.io/specsnap/
 - **Latest .vsix Release**: https://github.com/lang-d/specsnap/releases/tag/v1.0.0
 - **4-in-1 Offline Portable HTML Suite + CLI**: https://lang-d.github.io/agentpulse-suite/
-- **Zero-Dependency MCP Server (io.github.lang-d/agentpulse-office-mcp)**: https://github.com/lang-d/agentpulse-office-mcp
+- **Zero-Dependency MCP Server (`io.github.lang-d/agentpulse-office-mcp`)**: https://github.com/lang-d/agentpulse-office-mcp
 - **Edge & Firefox Extensions**: submitted and awaiting store review
-- **All-Access Pro Lifetime Bundle ($24.90 one-time — unlocks all 4 tools)**: https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk
+- **All-Access Pro Lifetime Bundle (`$24.90` one-time — unlocks all 4 tools)**: https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk
