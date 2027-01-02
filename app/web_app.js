@@ -168,7 +168,7 @@ function init() {
   $("btnDocx").addEventListener("click", () => {
     if (!parsed) { toast("Fix spec syntax first.", true); return; }
     const q = canExportOffice(state);
-    if (!q.allowed) { $("unlockDetails").open = true; toast("Daily free limit reached. Unlock Pro Bundle ($24.90)!", true); return; }
+    if (!q.allowed) { $("unlockDetails").open = true; toast("Daily free limit reached. Unlock Pro Bundle ($14.90, $11.92 w/ NEWYEAR27)!", true); return; }
     let tpl = $("tplSelect").value;
     if (tpl !== "academic" && !state.isPro) { tpl = "academic"; $("tplSelect").value = "academic"; $("unlockDetails").open = true; }
     const lim = state.isPro ? Infinity : FREE_ENDPOINT_LIMIT;
@@ -180,7 +180,7 @@ function init() {
   $("btnXlsx").addEventListener("click", () => {
     if (!parsed) { toast("Fix spec syntax first.", true); return; }
     const q = canExportOffice(state);
-    if (!q.allowed) { $("unlockDetails").open = true; toast("Daily free limit reached. Unlock Pro Bundle ($24.90)!", true); return; }
+    if (!q.allowed) { $("unlockDetails").open = true; toast("Daily free limit reached. Unlock Pro Bundle ($14.90, $11.92 w/ NEWYEAR27)!", true); return; }
     const lim = state.isPro ? Infinity : FREE_ENDPOINT_LIMIT;
     const sheets = specToSheets(parsed, { maxEndpoints: lim });
     dl(buildXlsxBytes(sheets, { preserveLeadingZeros: true, parseNumbers: true, freezeHeader: true }), `${safeName(parsed.title)}_API_Matrix.xlsx`, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
@@ -214,7 +214,7 @@ if (document.documentElement.lang === "zh-CN") {
     btnDocx: "下载 Word 接口文档 (.docx)",
     btnXlsx: "下载 4 表 Excel 矩阵 (.xlsx)",
     btnMd: "Markdown (.md)",
-    buyBtn: "解锁四件套 Pro — $24.90",
+    buyBtn: "解锁六合一套装 Pro — $14.90",
     activateBtn: "激活密钥",
   };
   for (const [id, txt] of Object.entries(m)) { const el = document.getElementById(id); if (el) el.textContent = txt; }
