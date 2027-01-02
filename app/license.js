@@ -1,7 +1,7 @@
 /**
  * SpecSnap — Zero-Server Freemium Quota & Creem.io Keyless License Manager
  * - Free forever: Unlimited Markdown API spec + up to 8 endpoints per .docx / .xlsx export (2 exports/day)
- * - Pro Lifetime: Unlocked by our live All-Access Pro Bundle ($24.90 — prod_7CgK5zqZ88SZP57m7xjuJk)
+ * - Pro Lifetime: Unlocked by our live All-Access Pro Bundle ($14.90, $11.92 w/ NEWYEAR27 — prod_7CgK5zqZ88SZP57m7xjuJk)
  *   which covers SlideSnap, TableSnap, Chat2Office AND SpecSnap across Web, VS Code, Edge & Firefox!
  */
 
